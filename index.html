@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebBuilder Studio 2.0 — Editor Visual</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-brand">WebBuilder <span class="brand-badge">2.0</span></div>
+      <div class="topbar-meta">
+        <input type="text" id="site-title-input" value="Mi Sitio Web" title="Título del sitio" />
+        <input type="color" id="page-bg-input" value="#ffffff" title="Color de fondo de la página" />
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="seg-group">
+        <button type="button" id="btn-desktop" class="is-active" title="Vista Escritorio (1280px)">🖥 Escritorio</button>
+        <button type="button" id="btn-mobile" title="Vista Móvil (390px)">📱 Móvil</button>
+      </div>
+      <div class="seg-group">
+        <button type="button" id="btn-guides" class="is-active" title="Guías de zona segura">Guías</button>
+        <button type="button" id="btn-rulers" class="is-active" title="Reglas en los bordes">Reglas</button>
+        <button type="button" id="btn-snap" class="is-active" title="Guías magnéticas estilo Canva">Imán</button>
+        <button type="button" id="btn-resize-sym" title="Escalado simétrico desde el centro (o mantén ALT al arrastrar)">Centro</button>
+      </div>
+      <button type="button" id="btn-animator-dock" title="Abrir línea de tiempo Animator">⏱ Animator</button>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="seg-group">
+        <button type="button" id="btn-undo" title="Deshacer (Ctrl+Z)" disabled>↶</button>
+        <button type="button" id="btn-redo" title="Rehacer (Ctrl+Y / Ctrl+Shift+Z)" disabled>↷</button>
+      </div>
+      <button type="button" id="btn-new-project" title="Crear proyecto nuevo">Nuevo</button>
+      <button type="button" id="btn-open-project" title="Abrir proyecto existente (.wbstudio.json o .html)">Abrir</button>
+      <button type="button" id="btn-save-project" title="Guardar proyecto">Guardar <span id="unsaved-dot" class="unsaved-dot"></span></button>
+      <button type="button" id="btn-import-project" title="Importar HTML exportado">Importar</button>
+      <input type="file" id="import-file-input" accept=".html,.htm,.json,.wbstudio.json" hidden />
+      <button type="button" id="btn-preview">Vista previa</button>
+      <button type="button" id="btn-export" class="btn-primary">Exportar</button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <!-- Rail izquierdo compacto -->
+    <nav class="icon-rail" aria-label="Herramientas principales">
+      <button type="button" class="rail-btn is-active" data-rail="add" title="Agregar elementos y secciones">
+        <span class="rail-ico">＋</span>
+        <span>Agregar</span>
+      </button>
+      <button type="button" class="rail-btn" data-rail="layers" title="Capas y secciones">
+        <span class="rail-ico">☰</span>
+        <span>Capas</span>
+      </button>
+      <button type="button" class="rail-btn" data-rail="pages" title="Páginas y subpáginas">
+        <span class="rail-ico">📄</span>
+        <span>Páginas</span>
+      </button>
+      <button type="button" class="rail-btn" data-rail="audio" title="Audio de fondo global">
+        <span class="rail-ico">🎵</span>
+        <span>Audio</span>
+      </button>
+    </nav>
+
+    <!-- Panel izquierdo desplegable -->
+    <aside class="sidebar left-drawer" id="sidebar-left">
+      <div id="left-panel-content"></div>
+    </aside>
+
+    <div class="resizer" id="resizer-left" title="Arrastra para ajustar ancho"></div>
+
+    <!-- Zona central: Reglas + Viewport + Animator Dock -->
+    <div class="center-column">
+      <div class="viewport-shell" id="viewport-shell">
+        <div class="ruler-corner" id="ruler-corner">px</div>
+        <div class="ruler-h" id="ruler-h"></div>
+        <div class="ruler-v" id="ruler-v"></div>
+
+        <section class="canvas-area" id="canvas-area">
+          <div id="canvas"></div>
+        </section>
+      </div>
+
+      <!-- Dock inferior Animator -->
+      <section class="animator-dock" id="animator-dock">
+        <div id="animator-dock-content"></div>
+      </section>
+    </div>
+
+    <div class="resizer" id="resizer-right" title="Arrastra para ajustar ancho"></div>
+
+    <!-- Panel derecho: Inspector + Animator + Sonidos -->
+    <aside class="sidebar sidebar-right" id="sidebar-right">
+      <div class="panel-tabs three-tabs">
+        <button type="button" id="rtab-style" class="panel-tab is-active">Diseño</button>
+        <button type="button" id="rtab-animator" class="panel-tab">Animator</button>
+        <button type="button" id="rtab-sound" class="panel-tab">Sonidos</button>
+      </div>
+      <div id="inspector-content"></div>
+    </aside>
+  </main>
+
+  <div id="toast-banner" class="toast-banner"></div>
+
+  <!-- Modal Creador de Máscaras y Marcos -->
+  <div id="mask-modal" class="modal">
+    <div class="modal-content" style="max-width: 780px;">
+      <div class="modal-header">
+        <h3>Creador de Marcos y Máscaras</h3>
+        <button type="button" id="mask-btn-cancel">✕</button>
+      </div>
+      <div id="mask-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="mask-btn-apply" class="btn-primary">Aplicar máscara</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Editor de Degradados y Malla de Vértices -->
+  <div id="gradient-modal" class="modal">
+    <div class="modal-content" style="max-width: 780px;">
+      <div class="modal-header">
+        <h3>Editor de Degradado y Malla de Vértices</h3>
+        <button type="button" id="grad-btn-close">✕</button>
+      </div>
+      <div id="gradient-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" id="grad-btn-done" class="btn-primary">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación de Sobrescritura y Backup -->
+  <div id="save-confirm-modal" class="modal">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>Guardar cambios en el proyecto</h3>
+        <button type="button" id="save-btn-cancel">✕</button>
+      </div>
+      <p id="save-confirm-msg" style="font-size: 13px; color: #cbd5e1; line-height: 1.5;"></p>
+      <label class="toggle-inline" style="background:#0f172a;padding:10px;border-radius:6px;border:1px solid #334155;">
+        <input type="checkbox" id="save-backup-chk" />
+        Crear además un archivo Backup con la versión anterior
+      </label>
+      <div class="modal-footer" style="flex-wrap: wrap;">
+        <button type="button" id="save-btn-separate">Guardar como archivo aparte...</button>
+        <button type="button" id="save-btn-overwrite" class="btn-primary">Sobrescribir archivo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Exportar -->
+  <div id="export-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Código listo para tu hosting</h3>
+        <button type="button" id="btn-close-modal">✕</button>
+      </div>
+      <div class="code-grid">
+        <div class="code-box">
+          <strong>index.html</strong>
+          <pre id="export-html-code"></pre>
+        </div>
+        <div class="code-box">
+          <strong>styles.css</strong>
+          <pre id="export-css-code"></pre>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-download-html" class="btn-primary">Descargar index.html</button>
+        <button type="button" id="btn-download-css" class="btn-primary">Descargar styles.css</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
