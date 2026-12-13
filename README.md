@@ -22,6 +22,6 @@ Lo que puedes realizar en el editor es:
   • ¿Te gusta darles vida a tus creaciones? Puedes colocar una música de fondo que estará acompañando al usuario en todo el sitio web sin cortes y sin anuncios, incluso puedes colocarle efectos de sonidos a los elementos cuando hace escribe, pasa el cursor, al desplazarse o cuando hace clic en uno de ellos. Puedes usar los efectos de sonido que trae el editor o puedes colocar tus propios efectos de sonidos.
   • Si sientes que le falta algo a tu página, prueba usar transiciones al cambiar entre páginas o usar efectos visuales (animaciones) para los elementos cuando cambiaste de página, que se muevan constantemente o basado en el progreso del scroll de la página.
   
-  • ¿No te convence las animaciones? Crea tus propias animaciones y haz volar tu imaginación. Si le falta fluidez, puedes usar la curva de animación para darle mayor dinamismo a cada elemento. _(⚠️ esta función es avanzada y sigue en estado **EXPERIMENTAL**, por lo cual puede tener errores ⚠️)_
+  • ¿No te convence las animaciones? Crea tus propias animaciones y haz volar tu imaginación. Si le falta fluidez, puedes usar la curva de animación para darle mayor dinamismo a cada elemento. _(⚠️ esta función es avanzada y sigue en estado **EXPERIMENTAL**, por lo cual puede tener errores)_
 
 No requiere de instalación y puedes usarlo desde tu navegador favorito.
